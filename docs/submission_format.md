@@ -29,5 +29,5 @@ Allowed `decision` values:
 
 ## ID Coverage (Hard Fail)
 
-Predictions must include **exactly** the IDs from `mre_bench/data/dev.jsonl`.
-Missing IDs or extra IDs will cause `mre_bench/eval/scorer.py` to raise an error.
+Predictions must include **exactly** the IDs from `data/dev.jsonl`.
+Missing IDs or extra IDs will cause `eval/scorer.py` to raise an error.

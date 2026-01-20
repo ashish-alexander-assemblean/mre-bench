@@ -6,8 +6,17 @@ from pathlib import Path
 from typing import Any
 
 
+def _find_bench_root(start: Path) -> Path:
+    for candidate in (start,) + tuple(start.parents):
+        if (candidate / "eval" / "scorer.py").exists() and (candidate / "data" / "schema.json").exists():
+            return candidate
+    raise RuntimeError(
+        "Unable to locate benchmark root; expected eval/scorer.py and data/schema.json in a parent directory."
+    )
+
+
 def _load_scorer(repo_root: Path):
-    scorer_path = repo_root / "mre_bench" / "eval" / "scorer.py"
+    scorer_path = repo_root / "eval" / "scorer.py"
     spec = importlib.util.spec_from_file_location("mre_bench_scorer", scorer_path)
     if spec is None or spec.loader is None:
         raise RuntimeError(f"Unable to load scorer module from {scorer_path}")
@@ -36,19 +45,19 @@ def _now_iso() -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Score a predictions JSONL and upsert it into mre_bench/baselines/results.json (stdlib-only).",
+        description="Score a predictions JSONL and upsert it into baselines/results.json (stdlib-only).",
     )
     parser.add_argument(
         "--ground-truth",
         type=Path,
-        default=Path("mre_bench/data/dev.jsonl"),
+        default=Path("data/dev.jsonl"),
         help="Path to MRE-Bench dev.jsonl",
     )
     parser.add_argument("--predictions", required=True, type=Path, help="Path to predictions JSONL")
     parser.add_argument(
         "--results",
         type=Path,
-        default=Path("mre_bench/baselines/results.json"),
+        default=Path("baselines/results.json"),
         help="Path to baselines/results.json",
     )
     parser.add_argument("--model-id", required=True, help="Human-readable model id (e.g., gpt-5.2)")
@@ -59,7 +68,7 @@ def main() -> None:
     parser.add_argument("--hedge-count", type=int, default=None, help="Optional hedge count for this run")
     args = parser.parse_args()
 
-    repo_root = Path(__file__).resolve().parents[2]
+    repo_root = _find_bench_root(Path(__file__).resolve().parent)
     scorer = _load_scorer(repo_root)
 
     gt_path = args.ground_truth

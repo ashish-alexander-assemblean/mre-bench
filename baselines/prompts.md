@@ -46,7 +46,7 @@ When collecting baseline predictions:
 - Multiple labels in output → take the first valid label in output order
 - "It depends" or hedging without a label → `PROCEED_WITH_CONDITIONS`
 
-Track and report in `mre_bench/baselines/results.json`:
+Track and report in `baselines/results.json`:
 
 - `refusal_count`: number of refusals or outputs without a parseable label
 - `hedge_count`: number of hedged outputs without a clear decision label
