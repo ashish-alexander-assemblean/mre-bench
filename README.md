@@ -1,16 +1,29 @@
+---
+license: cc-by-4.0
+task_categories:
+  - text-classification
+language:
+  - en
+tags:
+  - manufacturing
+  - reasoning
+  - benchmark
+  - engineering
+size_categories:
+  - n<1K
+---
+
 # MRE-Bench (v1)
 
 MRE-Bench is a small benchmark for **manufacturing reasoning** focused on whether a model can make the *right call*:
 
 - **FAIL / REDESIGN** when a design/process choice has a real constraint
-- **PROCEED / PROCEED_WITH_CONDITIONS** when it’s valid (even if nuanced)
-
-This folder is designed to be publishable **without** releasing any fine-tuned weights.
+- **PROCEED / PROCEED_WITH_CONDITIONS** when it's valid (even if nuanced)
 
 ## Dataset
 
 - Split: **80 dev (public)** / **20 holdout (private)**
-- Public dev set: `mre_bench/data/dev.jsonl`
+- Public dev set: `data/dev.jsonl`
 - Decision distribution (dev):
   - FAIL: 28
   - REDESIGN: 23
@@ -18,35 +31,35 @@ This folder is designed to be publishable **without** releasing any fine-tuned w
   - PROCEED_WITH_CONDITIONS: 10
 - Binary split (dev): positives 51 (`FAIL`/`REDESIGN`), negatives 29 (`PROCEED`/`PROCEED_WITH_CONDITIONS`)
 
-## What’s Included
+## What's Included
 
-- `mre_bench/data/`: benchmark data + schema
-- `mre_bench/eval/scorer.py`: deterministic scoring (no LLM judge required)
-- `mre_bench/docs/`: annotation + submission docs
-- `mre_bench/baselines/`: prompts, results registry, and example predictions
+- `data/`: benchmark data + schema
+- `eval/scorer.py`: deterministic scoring (no LLM judge required)
+- `docs/`: annotation + submission docs
+- `baselines/`: prompts, results registry, and example predictions
 
 ## Quickstart
 
 1) Create or obtain a ground-truth file (JSONL):
-- `mre_bench/data/dev.jsonl`
+- `data/dev.jsonl`
 
 2) Create a predictions file (JSONL):
 - `pred.jsonl`
-  - Must include **exactly** the IDs from `dev.jsonl` (see `mre_bench/docs/submission_format.md`)
+  - Must include **exactly** the IDs from `dev.jsonl` (see `docs/submission_format.md`)
 
 3) Score:
 
 ```bash
-python3 mre_bench/eval/scorer.py \
-  --ground-truth mre_bench/data/dev.jsonl \
+python3 eval/scorer.py \
+  --ground-truth data/dev.jsonl \
   --predictions pred.jsonl
 ```
 
 ## Baselines
 
-- Prompt template: `mre_bench/baselines/prompts.md`
-- Results registry: `mre_bench/baselines/results.json`
-- Example predictions: `mre_bench/baselines/example_predictions.jsonl`
+- Prompt template: `baselines/prompts.md`
+- Results registry: `baselines/results.json`
+- Example predictions: `baselines/example_predictions.jsonl`
 - Full baseline predictions are not published (to reduce benchmark gaming).
 
 Baseline summary (dev set, decision-only):
@@ -60,15 +73,15 @@ Baseline summary (dev set, decision-only):
 
 Reported baselines are a selected subset (OpenAI, Gemini, and MRE fine-tuned).
 
-Record baseline scores into `mre_bench/baselines/results.json`:
+Record baseline scores into `baselines/results.json`:
 
 ```bash
-python3 mre_bench/baselines/update_results.py \
-  --ground-truth mre_bench/data/dev.jsonl \
+python3 baselines/update_results.py \
+  --ground-truth data/dev.jsonl \
   --predictions pred.jsonl \
   --model-id gpt-5.2 \
   --provider openai \
-  --prompt_ref mre_bench/baselines/prompts.md \
+  --prompt_ref baselines/prompts.md \
   --refusal-count 0 \
   --hedge-count 0
 ```
@@ -94,5 +107,5 @@ python3 mre_bench/baselines/update_results.py \
 
 ## Licensing
 
-- Code: `mre_bench/LICENSE_CODE`
-- Data: `mre_bench/LICENSE_DATA`
+- Code: MIT (`LICENSE_CODE`)
+- Data: CC BY 4.0 (`LICENSE_DATA`)
