@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MRE-Bench Scenario",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["id", "scenario", "question", "ground_truth"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "scenario": { "type": "string", "minLength": 1 },
+    "question": { "type": "string", "minLength": 1 },
+    "ground_truth": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["decision"],
+      "properties": {
+        "decision": {
+          "type": "string",
+          "enum": ["PROCEED", "PROCEED_WITH_CONDITIONS", "REDESIGN", "FAIL"]
+        },
+        "constraint_type": { "type": ["string", "null"] },
+        "constraint_id": { "type": ["string", "null"] },
+        "rationale": { "type": ["string", "null"] }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "domain": { "type": ["string", "null"] },
+        "difficulty": { "type": ["string", "null"] }
+      }
+    }
+  }
+}
+

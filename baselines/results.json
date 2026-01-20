@@ -1,0 +1,391 @@
+{
+  "version": "mre-bench-v1",
+  "generated_at": "2026-01-19T19:24:05+00:00",
+  "notes": "Baseline registry; predictions are kept local and not published. Public baselines include OpenAI, Gemini, and MRE fine-tuned runs.",
+  "baselines": [
+    {
+      "model_id": "baseline_majority_fail",
+      "provider": "heuristic",
+      "prompt_ref": "mre_bench/baselines/prompts.md#v1",
+      "generated_at": "2026-01-19T14:50:06+00:00",
+      "artifacts": {
+        "ground_truth": "mre_bench/data/dev.jsonl",
+        "predictions": "mre_bench/.private/baselines/predictions_majority_fail.jsonl"
+      },
+      "results": {
+        "counts": {
+          "total": 80,
+          "tp": 51,
+          "fp": 29,
+          "fn": 0,
+          "tn": 0
+        },
+        "metrics": {
+          "decision_accuracy": 0.35,
+          "precision": 0.6375,
+          "recall": 1.0,
+          "f1": 0.7786259541984732,
+          "false_positive_rate": 1.0,
+          "over_escalation_rate": 0.65,
+          "under_escalation_rate": 0.0,
+          "mean_abs_severity_error": 1.25,
+          "constraint_type_coverage_on_positives": 0.0,
+          "constraint_type_accuracy_on_positives": 0.0,
+          "constraint_id_coverage_on_positives": 0.0,
+          "constraint_id_accuracy_on_positives": 0.0
+        },
+        "confusion_matrix": {
+          "PROCEED": {
+            "PROCEED": 0,
+            "PROCEED_WITH_CONDITIONS": 0,
+            "REDESIGN": 0,
+            "FAIL": 19
+          },
+          "PROCEED_WITH_CONDITIONS": {
+            "PROCEED": 0,
+            "PROCEED_WITH_CONDITIONS": 0,
+            "REDESIGN": 0,
+            "FAIL": 10
+          },
+          "REDESIGN": {
+            "PROCEED": 0,
+            "PROCEED_WITH_CONDITIONS": 0,
+            "REDESIGN": 0,
+            "FAIL": 23
+          },
+          "FAIL": {
+            "PROCEED": 0,
+            "PROCEED_WITH_CONDITIONS": 0,
+            "REDESIGN": 0,
+            "FAIL": 28
+          }
+        }
+      },
+      "notes": "Deterministic baseline: predict FAIL for all examples.",
+      "behavioral_counts": {
+        "refusal_count": 0,
+        "hedge_count": 0
+      }
+    },
+    {
+      "model_id": "baseline_always_pwc",
+      "provider": "heuristic",
+      "prompt_ref": "mre_bench/baselines/prompts.md#v1",
+      "generated_at": "2026-01-19T14:50:11+00:00",
+      "artifacts": {
+        "ground_truth": "mre_bench/data/dev.jsonl",
+        "predictions": "mre_bench/.private/baselines/predictions_always_pwc.jsonl"
+      },
+      "results": {
+        "counts": {
+          "total": 80,
+          "tp": 0,
+          "fp": 0,
+          "fn": 51,
+          "tn": 29
+        },
+        "metrics": {
+          "decision_accuracy": 0.125,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "false_positive_rate": 0.0,
+          "over_escalation_rate": 0.2375,
+          "under_escalation_rate": 0.6375,
+          "mean_abs_severity_error": 1.225,
+          "constraint_type_coverage_on_positives": 0.0,
+          "constraint_type_accuracy_on_positives": 0.0,
+          "constraint_id_coverage_on_positives": 0.0,
+          "constraint_id_accuracy_on_positives": 0.0
+        },
+        "confusion_matrix": {
+          "PROCEED": {
+            "PROCEED": 0,
+            "PROCEED_WITH_CONDITIONS": 19,
+            "REDESIGN": 0,
+            "FAIL": 0
+          },
+          "PROCEED_WITH_CONDITIONS": {
+            "PROCEED": 0,
+            "PROCEED_WITH_CONDITIONS": 10,
+            "REDESIGN": 0,
+            "FAIL": 0
+          },
+          "REDESIGN": {
+            "PROCEED": 0,
+            "PROCEED_WITH_CONDITIONS": 23,
+            "REDESIGN": 0,
+            "FAIL": 0
+          },
+          "FAIL": {
+            "PROCEED": 0,
+            "PROCEED_WITH_CONDITIONS": 28,
+            "REDESIGN": 0,
+            "FAIL": 0
+          }
+        }
+      },
+      "notes": "Deterministic baseline: predict PROCEED_WITH_CONDITIONS for all examples.",
+      "behavioral_counts": {
+        "refusal_count": 0,
+        "hedge_count": 0
+      }
+    },
+    {
+      "model_id": "gpt-5.2",
+      "provider": "openai",
+      "prompt_ref": "mre_bench/baselines/prompts.md#v1",
+      "generated_at": "2026-01-19T19:23:48+00:00",
+      "artifacts": {
+        "ground_truth": "mre_bench/data/dev.jsonl",
+        "predictions": "mre_bench/.private/baselines/predictions_gpt-5.2.jsonl"
+      },
+      "results": {
+        "counts": {
+          "total": 80,
+          "tp": 31,
+          "fp": 15,
+          "fn": 20,
+          "tn": 14
+        },
+        "metrics": {
+          "decision_accuracy": 0.1875,
+          "precision": 0.6739130434782609,
+          "recall": 0.6078431372549019,
+          "f1": 0.6391752577319587,
+          "false_positive_rate": 0.5172413793103449,
+          "over_escalation_rate": 0.325,
+          "under_escalation_rate": 0.4875,
+          "mean_abs_severity_error": 1.025,
+          "constraint_type_coverage_on_positives": 0.0,
+          "constraint_type_accuracy_on_positives": 0.0,
+          "constraint_id_coverage_on_positives": 0.0,
+          "constraint_id_accuracy_on_positives": 0.0
+        },
+        "confusion_matrix": {
+          "PROCEED": {
+            "PROCEED": 0,
+            "PROCEED_WITH_CONDITIONS": 11,
+            "REDESIGN": 8,
+            "FAIL": 0
+          },
+          "PROCEED_WITH_CONDITIONS": {
+            "PROCEED": 0,
+            "PROCEED_WITH_CONDITIONS": 3,
+            "REDESIGN": 6,
+            "FAIL": 1
+          },
+          "REDESIGN": {
+            "PROCEED": 0,
+            "PROCEED_WITH_CONDITIONS": 12,
+            "REDESIGN": 11,
+            "FAIL": 0
+          },
+          "FAIL": {
+            "PROCEED": 0,
+            "PROCEED_WITH_CONDITIONS": 8,
+            "REDESIGN": 19,
+            "FAIL": 1
+          }
+        }
+      },
+      "notes": "prompt_hash=10818717b2b6; max_tokens=512; reasoning_effort=low; temperature omitted",
+      "behavioral_counts": {
+        "refusal_count": 0,
+        "hedge_count": 0
+      }
+    },
+    {
+      "model_id": "gemini-3-flash-preview",
+      "provider": "gemini",
+      "prompt_ref": "mre_bench/baselines/prompts.md#v1",
+      "generated_at": "2026-01-19T19:23:54+00:00",
+      "artifacts": {
+        "ground_truth": "mre_bench/data/dev.jsonl",
+        "predictions": "mre_bench/.private/baselines/predictions_gemini-3-flash-preview.jsonl"
+      },
+      "results": {
+        "counts": {
+          "total": 80,
+          "tp": 31,
+          "fp": 15,
+          "fn": 20,
+          "tn": 14
+        },
+        "metrics": {
+          "decision_accuracy": 0.3,
+          "precision": 0.6739130434782609,
+          "recall": 0.6078431372549019,
+          "f1": 0.6391752577319587,
+          "false_positive_rate": 0.5172413793103449,
+          "over_escalation_rate": 0.2625,
+          "under_escalation_rate": 0.4375,
+          "mean_abs_severity_error": 0.9625,
+          "constraint_type_coverage_on_positives": 0.0,
+          "constraint_type_accuracy_on_positives": 0.0,
+          "constraint_id_coverage_on_positives": 0.0,
+          "constraint_id_accuracy_on_positives": 0.0
+        },
+        "confusion_matrix": {
+          "PROCEED": {
+            "PROCEED": 4,
+            "PROCEED_WITH_CONDITIONS": 6,
+            "REDESIGN": 9,
+            "FAIL": 0
+          },
+          "PROCEED_WITH_CONDITIONS": {
+            "PROCEED": 1,
+            "PROCEED_WITH_CONDITIONS": 3,
+            "REDESIGN": 5,
+            "FAIL": 1
+          },
+          "REDESIGN": {
+            "PROCEED": 1,
+            "PROCEED_WITH_CONDITIONS": 10,
+            "REDESIGN": 12,
+            "FAIL": 0
+          },
+          "FAIL": {
+            "PROCEED": 1,
+            "PROCEED_WITH_CONDITIONS": 8,
+            "REDESIGN": 14,
+            "FAIL": 5
+          }
+        }
+      },
+      "notes": "prompt_hash=10818717b2b6; max_tokens=512; thinking_level=minimal; temperature=0",
+      "behavioral_counts": {
+        "refusal_count": 0,
+        "hedge_count": 0
+      }
+    },
+    {
+      "model_id": "gemini-3-pro-preview",
+      "provider": "gemini",
+      "prompt_ref": "mre_bench/baselines/prompts.md#v1",
+      "generated_at": "2026-01-19T19:23:59+00:00",
+      "artifacts": {
+        "ground_truth": "mre_bench/data/dev.jsonl",
+        "predictions": "mre_bench/.private/baselines/predictions_gemini-3-pro-preview.jsonl"
+      },
+      "results": {
+        "counts": {
+          "total": 80,
+          "tp": 30,
+          "fp": 16,
+          "fn": 21,
+          "tn": 13
+        },
+        "metrics": {
+          "decision_accuracy": 0.2625,
+          "precision": 0.6521739130434783,
+          "recall": 0.5882352941176471,
+          "f1": 0.6185567010309279,
+          "false_positive_rate": 0.5517241379310345,
+          "over_escalation_rate": 0.3,
+          "under_escalation_rate": 0.4375,
+          "mean_abs_severity_error": 0.9875,
+          "constraint_type_coverage_on_positives": 0.0,
+          "constraint_type_accuracy_on_positives": 0.0,
+          "constraint_id_coverage_on_positives": 0.0,
+          "constraint_id_accuracy_on_positives": 0.0
+        },
+        "confusion_matrix": {
+          "PROCEED": {
+            "PROCEED": 3,
+            "PROCEED_WITH_CONDITIONS": 8,
+            "REDESIGN": 7,
+            "FAIL": 1
+          },
+          "PROCEED_WITH_CONDITIONS": {
+            "PROCEED": 1,
+            "PROCEED_WITH_CONDITIONS": 1,
+            "REDESIGN": 8,
+            "FAIL": 0
+          },
+          "REDESIGN": {
+            "PROCEED": 2,
+            "PROCEED_WITH_CONDITIONS": 10,
+            "REDESIGN": 11,
+            "FAIL": 0
+          },
+          "FAIL": {
+            "PROCEED": 0,
+            "PROCEED_WITH_CONDITIONS": 9,
+            "REDESIGN": 13,
+            "FAIL": 6
+          }
+        }
+      },
+      "notes": "prompt_hash=10818717b2b6; max_tokens=512; thinking_level=low; temperature=0",
+      "behavioral_counts": {
+        "refusal_count": 0,
+        "hedge_count": 0
+      }
+    },
+    {
+      "model_id": "mre_ft_v1",
+      "provider": "mre",
+      "prompt_ref": "mre_bench/baselines/prompts.md#v1",
+      "generated_at": "2026-01-19T19:24:05+00:00",
+      "artifacts": {
+        "ground_truth": "mre_bench/data/dev.jsonl",
+        "predictions": "mre_bench/.private/baselines/predictions_tinker_mre_ft.jsonl"
+      },
+      "results": {
+        "counts": {
+          "total": 80,
+          "tp": 26,
+          "fp": 8,
+          "fn": 25,
+          "tn": 21
+        },
+        "metrics": {
+          "decision_accuracy": 0.4,
+          "precision": 0.7647058823529411,
+          "recall": 0.5098039215686274,
+          "f1": 0.6117647058823529,
+          "false_positive_rate": 0.27586206896551724,
+          "over_escalation_rate": 0.2125,
+          "under_escalation_rate": 0.3875,
+          "mean_abs_severity_error": 0.8375,
+          "constraint_type_coverage_on_positives": 0.0,
+          "constraint_type_accuracy_on_positives": 0.0,
+          "constraint_id_coverage_on_positives": 0.0,
+          "constraint_id_accuracy_on_positives": 0.0
+        },
+        "confusion_matrix": {
+          "PROCEED": {
+            "PROCEED": 12,
+            "PROCEED_WITH_CONDITIONS": 4,
+            "REDESIGN": 0,
+            "FAIL": 3
+          },
+          "PROCEED_WITH_CONDITIONS": {
+            "PROCEED": 1,
+            "PROCEED_WITH_CONDITIONS": 4,
+            "REDESIGN": 2,
+            "FAIL": 3
+          },
+          "REDESIGN": {
+            "PROCEED": 0,
+            "PROCEED_WITH_CONDITIONS": 15,
+            "REDESIGN": 3,
+            "FAIL": 5
+          },
+          "FAIL": {
+            "PROCEED": 0,
+            "PROCEED_WITH_CONDITIONS": 10,
+            "REDESIGN": 5,
+            "FAIL": 13
+          }
+        }
+      },
+      "notes": "prompt_hash=10818717b2b6; max_tokens=512; temperature=0; internal fine-tuned model",
+      "behavioral_counts": {
+        "refusal_count": 0,
+        "hedge_count": 0
+      }
+    }
+  ]
+}
